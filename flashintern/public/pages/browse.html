@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Tasks | FlashIntern</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .filter-bar {
+            background: white;
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .filter-row {
+            display: flex;
+            gap: 1rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .filter-row::-webkit-scrollbar { display: none; }
+        
+        .filter-select {
+            padding: 0.5rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius-btn);
+            background: white;
+            font-family: inherit;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            outline: none;
+        }
+        
+        .task-list {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .task-card {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding: 1rem;
+            background: white;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .task-card:hover { transform: translateY(-2px); }
+        
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+        .task-icon {
+            width: 48px;
+            height: 48px;
+            background: #f0f4ff;
+            color: var(--accent-blue);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-right: 1rem;
+        }
+        .task-title-area {
+            flex-grow: 1;
+        }
+        .task-title-area h3 {
+            margin-bottom: 0.25rem;
+            font-size: 1.1rem;
+        }
+        .poster-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        .pay-amount {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--accent-purple);
+        }
+        
+        .task-meta {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+        .meta-chip {
+            background: #f5f5f5;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        .cat-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: var(--radius-chip);
+            font-weight: 500;
+        }
+        
+        @media (min-width: 768px) {
+            .filter-bar { padding: 1.5rem 0; }
+            .task-grid { grid-template-columns: repeat(2, 1fr) !important; }
+            .main-container { max-width: 1200px !important; }
+        }
+        @media (min-width: 1024px) {
+            .task-grid { grid-template-columns: repeat(3, 1fr) !important; }
+        }
+        @media (min-width: 768px) {
+            .browse-container {
+                display: grid;
+                grid-template-columns: 280px 1fr;
+                gap: 2rem;
+                margin-top: 2rem;
+            }
+            .filter-sidebar {
+                background: white;
+                padding: 1.5rem;
+                border-radius: var(--radius-card);
+                box-shadow: var(--shadow-card);
+                height: fit-content;
+                position: sticky;
+                top: 2rem;
+            }
+            .filter-bar { display: none; }
+            .desktop-filter-group { margin-bottom: 1.5rem; }
+            .desktop-filter-group label { display: block; margin-bottom: 0.5rem; font-weight: 500; }
+        }
+        @media (max-width: 767px) {
+            .filter-sidebar { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="desktop-nav">
+        <a href="dashboard.html" class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            FlashIntern
+        </a>
+        <div class="links">
+            <a href="login.html" class="btn btn-primary">Sign In</a>
+        </div>
+    </nav>
+
+    <!-- Mobile Top Header -->
+    <div class="container mobile-only flex-nav" style="padding-top:1rem; padding-bottom:1rem; gap: 1rem;" id="mobile-top">
+        <a href="dashboard.html" style="color:var(--text-main);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </a>
+        <h2 style="margin:0; font-size:1.2rem;">Browse Tasks</h2>
+    </div>
+
+    <!-- Mobile Filter Bar -->
+    <div class="filter-bar">
+        <div class="filter-row">
+            <select class="filter-select">
+                <option value="">All Categories</option>
+                <option value="tech">Tech</option>
+                <option value="design">Design</option>
+                <option value="marketing">Marketing</option>
+            </select>
+            <select class="filter-select">
+                <option value="">Any Duration</option>
+                <option value="hours">Hours</option>
+                <option value="1day">1 Day</option>
+                <option value="2days">2 Days</option>
+            </select>
+            <select class="filter-select">
+                <option value="">Price Range</option>
+                <option value="0-500">₹0 - ₹500</option>
+                <option value="500-2000">₹500 - ₹2000</option>
+                <option value="2000-5000">₹2000 - ₹5000</option>
+                <option value="5000+">₹5000+</option>
+            </select>
+            <select class="filter-select">
+                <option value="">Location</option>
+                <option value="remote">Remote</option>
+                <option value="inperson">In-Person</option>
+            </select>
+        </div>
+    </div>
+
+    <main class="container browse-container">
+        <!-- Desktop Sidebar Filters -->
+        <aside class="filter-sidebar">
+            <h3 style="margin-bottom: 1.5rem;">Filters</h3>
+            
+            <div class="desktop-filter-group">
+                <label>Category</label>
+                <select class="form-control">
+                    <option value="">All Categories</option>
+                    <option value="tech">Tech</option>
+                    <option value="design">Design</option>
+                    <option value="marketing">Marketing</option>
+                    <option value="content">Content</option>
+                </select>
+            </div>
+
+            <div class="desktop-filter-group">
+                <label>Pay Range: <span id="pRangeVal">₹5000+</span></label>
+                <input type="range" id="pRangeSlider" style="width:100%;" min="0" max="5000" step="100" value="5000" oninput="document.getElementById('pRangeVal').innerText = '₹' + this.value + (this.value == 5000 ? '+' : '')">
+                <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); margin-top:0.5rem;">
+                    <span>₹0</span>
+                    <span>₹5000+</span>
+                </div>
+            </div>
+
+            <div class="desktop-filter-group">
+                <label>Duration</label>
+                <div><input type="checkbox" id="d-hours"> <label for="d-hours" style="display:inline; font-weight:normal;">Hours</label></div>
+                <div><input type="checkbox" id="d-1day"> <label for="d-1day" style="display:inline; font-weight:normal;">1 Day</label></div>
+                <div><input type="checkbox" id="d-2days"> <label for="d-2days" style="display:inline; font-weight:normal;">2 Days</label></div>
+            </div>
+
+            <div class="desktop-filter-group">
+                <label>Location</label>
+                <div><input type="radio" name="loc" id="l-all" checked> <label for="l-all" style="display:inline; font-weight:normal;">Any</label></div>
+                <div><input type="radio" name="loc" id="l-remote"> <label for="l-remote" style="display:inline; font-weight:normal;">Remote Only</label></div>
+                <div><input type="radio" name="loc" id="l-hybrid"> <label for="l-hybrid" style="display:inline; font-weight:normal;">Hybrid / In-Person</label></div>
+            </div>
+            
+            <button class="btn btn-primary btn-block">Apply Filters</button>
+        </aside>
+
+        <!-- Task Feed -->
+        <div class="task-feed">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 1rem;">
+                <p style="margin:0;">Showing <strong>24</strong> tasks</p>
+                <select style="border:none; background:transparent; font-weight:500; outline:none; cursor:pointer;">
+                    <option>Most Recent</option>
+                    <option>Highest Pay</option>
+                </select>
+            </div>
+            
+            <div class="task-list">
+                <!-- Task Card 1 -->
+                <div class="task-card" onclick="window.location.href='task-detail.html'">
+                    <div class="task-header">
+                        <div style="display:flex;">
+                            <div class="task-icon">💼</div>
+                            <div class="task-title-area">
+                                <h3>Fix responsive layout bugs on landing page</h3>
+                                <div class="poster-info">
+                                    <span style="background:#eee; padding:2px 6px; border-radius:4px; font-size:10px;">Small Business</span>
+                                    <span>TechStart Inc.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pay-amount">₹75</div>
+                    </div>
+                    
+                    <div class="task-meta">
+                        <span class="meta-chip">🕒 1 Day</span>
+                        <span class="meta-chip">📍 Remote</span>
+                        <span class="cat-badge" style="background:#e8f0fe; color:#1a73e8; margin-left:auto;">Tech</span>
+                    </div>
+                    <div>
+                        <span class="chip chip-outline">CSS</span>
+                        <span class="chip chip-outline">HTML</span>
+                        <span class="chip chip-outline">Flexbox</span>
+                    </div>
+                </div>
+
+                <!-- Task Card 2 -->
+                <div class="task-card" onclick="window.location.href='task-detail.html'">
+                    <div class="task-header">
+                        <div style="display:flex;">
+                            <div class="task-icon">🎨</div>
+                            <div class="task-title-area">
+                                <h3>Design 3 variants of a YouTube Thumbnail</h3>
+                                <div class="poster-info">
+                                    <span style="background:#eee; padding:2px 6px; border-radius:4px; font-size:10px;">Individual</span>
+                                    <span>Alex Creator</span>
+                                    <span>⭐ 4.9</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pay-amount">₹40</div>
+                    </div>
+                    
+                    <div class="task-meta">
+                        <span class="meta-chip">🕒 4 Hours</span>
+                        <span class="meta-chip">📍 Remote</span>
+                        <span class="cat-badge" style="background:#f3e8fd; color:#9333ea; margin-left:auto;">Design</span>
+                    </div>
+                    <div>
+                        <span class="chip chip-outline">Figma</span>
+                        <span class="chip chip-outline">Photoshop</span>
+                    </div>
+                </div>
+
+                <!-- Task Card 3 -->
+                <div class="task-card" onclick="window.location.href='task-detail.html'">
+                    <div class="task-header">
+                        <div style="display:flex;">
+                            <div class="task-icon">📊</div>
+                            <div class="task-title-area">
+                                <h3>Data entry & cleanup of 500 contacts in Excel</h3>
+                                <div class="poster-info">
+                                    <span style="background:#eee; padding:2px 6px; border-radius:4px; font-size:10px;">Small Business</span>
+                                    <span>Acme Corp</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="pay-amount">₹90</div>
+                    </div>
+                    
+                    <div class="task-meta">
+                        <span class="meta-chip">🕒 2 Days</span>
+                        <span class="meta-chip">📍 Remote</span>
+                        <span class="cat-badge" style="background:#e0f2f1; color:#00897b; margin-left:auto;">Data & Research</span>
+                    </div>
+                    <div>
+                        <span class="chip chip-outline">Excel</span>
+                        <span class="chip chip-outline">Data Entry</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="../index.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></polyline></svg>
+            Home
+        </a>
+        <a href="dashboard.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            Dashboard
+        </a>
+        <a href="post-task.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><line x1="12" y1="8" x2="12" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Create
+        </a>
+        <a href="profile.html" class="nav-item">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            Profile
+        </a>
+    </nav>
+    <script>
+    </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rate Task | FlashIntern</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .rating-container {
+            max-width: 500px;
+            margin: 4rem auto;
+            text-align: center;
+        }
+        .stars {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 2rem 0;
+            flex-direction: row-reverse; /* For CSS sibling selector trick */
+        }
+        .stars input {
+            display: none;
+        }
+        .stars label {
+            font-size: 3rem;
+            color: #ddd;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        .stars label:hover,
+        .stars label:hover ~ label,
+        .stars input:checked ~ label {
+            color: #fbc02d;
+        }
+    </style>
+</head>
+<body>
+    <nav class="desktop-nav">
+        <a href="../index.html" class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            FlashIntern
+        </a>
+    </nav>
+
+    <main class="container">
+        <div class="card rating-container">
+            <h1 style="color:var(--accent-purple);">Task Completed!</h1>
+            <p id="ratingSubtext" style="margin-bottom:0;">Please rate your experience with the Worker.</p>
+            
+            <form id="ratingForm">
+                <div class="stars">
+                    <input type="radio" id="star5" name="rating" value="5"><label for="star5">★</label>
+                    <input type="radio" id="star4" name="rating" value="4"><label for="star4">★</label>
+                    <input type="radio" id="star3" name="rating" value="3"><label for="star3">★</label>
+                    <input type="radio" id="star2" name="rating" value="2"><label for="star2">★</label>
+                    <input type="radio" id="star1" name="rating" value="1"><label for="star1">★</label>
+                </div>
+                
+                <div class="input-group" style="text-align:left;">
+                    <label>Leave a short review (Public)</label>
+                    <textarea class="form-control" rows="3" placeholder="Great communication and fast delivery..." maxlength="150" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top:1rem;">Submit Rating</button>
+            </form>
+            <a href="profile.html?tab=posts" id="skipLink" style="display:block; margin-top:1rem; color:var(--text-muted); font-size:0.9rem;">Skip for now</a>
+        </div>
+    </main>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const type = urlParams.get('type');
+        
+        if(type === 'worker') {
+            document.getElementById('ratingSubtext').innerText = 'Please rate your experience with the Poster.';
+            document.getElementById('skipLink').href = 'profile.html?tab=work';
+        }
+
+        document.getElementById('ratingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const checked = document.querySelector('input[name="rating"]:checked');
+            if(!checked) {
+                alert('Please select a star rating.');
+                return;
+            }
+            alert('Rating submitted successfully!');
+            // Redirect back to respective dashboard
+            window.location.href = type === 'worker' ? 'profile.html?tab=work' : 'profile.html?tab=posts';
+        });
+    </script>
+</body>
+</html>

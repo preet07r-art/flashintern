@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network | FlashIntern</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .network-grid {
+            display: grid;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .user-card {
+            background: white;
+            border-radius: var(--radius-card);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .user-card:hover { transform: translateY(-2px); }
+        
+        .user-avatar {
+            width: 64px;
+            height: 64px;
+            background: var(--cat-design);
+            color: #9333ea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .user-info { flex-grow: 1; }
+        .user-info h3 { margin-bottom: 0.25rem; font-size: 1.1rem; }
+        .user-type {
+            font-size: 0.8rem;
+            background: #eee;
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+        .user-stats {
+            display: flex;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .toggle-group {
+            display: flex;
+            background: #eee;
+            padding: 0.25rem;
+            border-radius: var(--radius-btn);
+            width: fit-content;
+            margin-bottom: 1.5rem;
+        }
+        .toggle-btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .toggle-btn.active {
+            background: white;
+            color: var(--text-main);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        @media (min-width: 768px) {
+            .network-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <nav class="desktop-nav">
+        <a href="dashboard.html" class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            FlashIntern
+        </a>
+        <div class="links">
+            <a href="dashboard.html" style="font-weight:500;">Dashboard</a>
+            <a href="profile.html" class="btn btn-secondary">Profile</a>
+        </div>
+    </nav>
+
+    <div class="container" style="padding-top:1rem; padding-bottom:1rem; display:flex; align-items:center; gap: 1rem;" id="mobile-top">
+        <h2 style="margin:0; font-size:1.2rem;">Network</h2>
+    </div>
+
+    <main class="container" style="max-width: 900px; padding-bottom: 80px;">
+        <div class="input-group" style="position:relative;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="position:absolute; left:1rem; top:50%; transform:translateY(-50%); color:var(--text-muted);">
+                <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" class="form-control" placeholder="Search by name, skill, or company..." style="padding-left:3rem;">
+        </div>
+
+        <div class="toggle-group">
+            <div class="toggle-btn active" onclick="switchNet('workers')">Workers</div>
+            <div class="toggle-btn" onclick="switchNet('posters')">Posters</div>
+        </div>
+
+        <div id="workers-grid" class="network-grid">
+            <div class="user-card" onclick="window.location.href='profile.html'">
+                <div class="user-avatar" style="background:#e8f0fe; color:#1a73e8;">JM</div>
+                <div class="user-info">
+                    <h3>Jane Mitchell</h3>
+                    <div class="user-type">Frontend Dev</div>
+                    <div class="user-stats">
+                        <span>⭐ 4.9</span>
+                        <span>12 Tasks</span>
+                    </div>
+                </div>
+            </div>
+            <div class="user-card">
+                <div class="user-avatar" style="background:#e6f4ea; color:#137333;">DK</div>
+                <div class="user-info">
+                    <h3>Dan Kumar</h3>
+                    <div class="user-type">Data Analyst</div>
+                    <div class="user-stats">
+                        <span>⭐ 5.0</span>
+                        <span>8 Tasks</span>
+                    </div>
+                </div>
+            </div>
+            <div class="user-card">
+                <div class="user-avatar" style="background:#fce8e6; color:#c5221f;">AL</div>
+                <div class="user-info">
+                    <h3>Abby Lee</h3>
+                    <div class="user-type">Content Writer</div>
+                    <div class="user-stats">
+                        <span>⭐ 4.7</span>
+                        <span>24 Tasks</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="posters-grid" class="network-grid" style="display:none;">
+            <div class="user-card">
+                <div class="user-avatar" style="background:#f3e8fd; color:#9333ea;">TS</div>
+                <div class="user-info">
+                    <h3>TechStart Inc.</h3>
+                    <div class="user-type">Small Business</div>
+                    <div class="user-stats">
+                        <span>⭐ 4.8</span>
+                        <span>15 Posted</span>
+                    </div>
+                </div>
+            </div>
+            <div class="user-card">
+                <div class="user-avatar" style="background:#fff8e1; color:#fbc02d;">AC</div>
+                <div class="user-info">
+                    <h3>Alex Creator</h3>
+                    <div class="user-type">Individual</div>
+                    <div class="user-stats">
+                        <span>⭐ 4.9</span>
+                        <span>5 Posted</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="../index.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></polyline></svg>
+            Home
+        </a>
+        <a href="dashboard.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            Dashboard
+        </a>
+        <a href="post-task.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><line x1="12" y1="8" x2="12" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Create
+        </a>
+        <a href="profile.html" class="nav-item">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            Profile
+        </a>
+    </nav>
+
+    <script>
+        if(window.innerWidth >= 768) {
+            document.getElementById('mobile-top').style.display = 'none';
+        }
+        
+        function switchNet(type) {
+            document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('workers-grid').style.display = 'none';
+            document.getElementById('posters-grid').style.display = 'none';
+            
+            document.getElementById(`${type}-grid`).style.display = 'grid';
+        }
+    </script>
+</body>
+</html>

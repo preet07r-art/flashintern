@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | FlashIntern</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .dashboard-header {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 3rem 1rem 4rem;
+            text-align: center;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .dashboard-header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .dashboard-header p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: -3rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .metric-card {
+            background: white;
+            border-radius: var(--radius-card);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-card);
+            text-align: center;
+            border: var(--glass-border);
+            transition: transform var(--transition-fast);
+        }
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .metric-label {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        
+        /* Specific colors for metrics */
+        .m-uploaded .metric-value { color: var(--accent-purple); }
+        .m-assigned .metric-value { color: #14B8A6; }
+        .m-completed .metric-value { color: #F59E0B; }
+        .m-rating .metric-value { color: #EC4899; }
+
+        .recent-activity {
+            margin-top: 3rem;
+        }
+        
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: white;
+            border-radius: var(--radius-card);
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-soft);
+        }
+        .activity-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--cat-tech);
+            color: var(--accent-blue);
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+        
+        @media (min-width: 768px) {
+            .metrics-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Desktop Top Nav -->
+    <nav class="desktop-nav">
+        <a href="../index.html" class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            FlashIntern
+        </a>
+        <div class="links">
+            <a href="profile.html?tab=work" style="font-weight:500; font-size:0.95rem; color:var(--text-muted);">My Work</a>
+            <a href="profile.html" class="btn btn-secondary">Profile</a>
+        </div>
+    </nav>
+
+    <!-- Mobile Top Header -->
+    <div class="container mobile-only flex-nav" style="padding-top:1rem; padding-bottom:1rem;" id="mobile-top">
+        <h2 style="margin:0; font-size:1.4rem; color:var(--text-main);">Dashboard</h2>
+    </div>
+
+    <header class="dashboard-header">
+        <h1>Welcome back, Jane! 👋</h1>
+        <p>Here's a quick overview of your activity on FlashIntern.</p>
+    </header>
+
+    <main class="container main-content" style="max-width: 1200px; padding-bottom: 5rem;">
+        
+        <!-- Metrics Grid -->
+        <div class="metrics-grid">
+            <div class="metric-card m-uploaded">
+                <div class="metric-value">5</div>
+                <div class="metric-label">Tasks Uploaded</div>
+            </div>
+            <div class="metric-card m-assigned">
+                <div class="metric-value">3</div>
+                <div class="metric-label">Tasks Assigned</div>
+            </div>
+            <div class="metric-card m-completed">
+                <div class="metric-value">12</div>
+                <div class="metric-label">Tasks Completed</div>
+            </div>
+            <div class="metric-card m-rating">
+                <div class="metric-value">4.9<span style="font-size:1.2rem; color:#fbc02d;">⭐</span></div>
+                <div class="metric-label">Overall Rating</div>
+            </div>
+        </div>
+
+        <!-- Recent Activity Section -->
+        <div class="recent-activity">
+            <h3 style="margin-bottom: 1.5rem; font-size:1.3rem;">Recent Activity</h3>
+            
+            <div class="activity-item">
+                <div class="activity-icon" style="background:var(--cat-marketing); color:#15803d;">💰</div>
+                <div>
+                    <h4 style="margin-bottom:0.25rem;">Payment Received</h4>
+                    <p style="margin:0; font-size:0.9rem;">You received ₹150 for "Convert Figma design to HTML"</p>
+                </div>
+                <div style="margin-left:auto; font-size:0.8rem; color:var(--text-light);">2h ago</div>
+            </div>
+            
+            <div class="activity-item">
+                <div class="activity-icon" style="background:var(--cat-design); color:#6d28d9;">✨</div>
+                <div>
+                    <h4 style="margin-bottom:0.25rem;">Task Assigned</h4>
+                    <p style="margin:0; font-size:0.9rem;">You were assigned to "Design 3 variants of a YouTube Thumbnail"</p>
+                </div>
+                <div style="margin-left:auto; font-size:0.8rem; color:var(--text-light);">1d ago</div>
+            </div>
+            
+            <div class="activity-item">
+                <div class="activity-icon" style="background:var(--cat-tech); color:#1d4ed8;">🚀</div>
+                <div>
+                    <h4 style="margin-bottom:0.25rem;">Task Uploaded</h4>
+                    <p style="margin:0; font-size:0.9rem;">Your task "Fix responsive layout bugs on landing page" is now live</p>
+                </div>
+                <div style="margin-left:auto; font-size:0.8rem; color:var(--text-light);">3d ago</div>
+            </div>
+        </div>
+        
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="../index.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path><polyline points="9 22 9 12 15 12 15 22" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></polyline></svg>
+            Home
+        </a>
+        <a href="dashboard.html" class="nav-item active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+            Dashboard
+        </a>
+        <a href="post-task.html" class="nav-item">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/><line x1="12" y1="8" x2="12" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Create
+        </a>
+        <a href="profile.html" class="nav-item">
+            <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            Profile
+        </a>
+    </nav>
+
+    <script>
+    </script>
+</body>
+</html>

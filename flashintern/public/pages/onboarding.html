@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Profile | FlashIntern</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .auth-container {
+            max-width: 500px;
+            margin: 4rem auto;
+            padding: 2rem;
+        }
+        .auth-container h1 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--accent-purple);
+        }
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: var(--radius-btn);
+            min-height: 48px;
+        }
+        .skills-container input {
+            border: none;
+            outline: none;
+            flex-grow: 1;
+            font-family: inherit;
+            padding: 0.25rem;
+        }
+        .skill-tag {
+            background: var(--cat-tech);
+            color: var(--accent-blue);
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .skill-tag span {
+            cursor: pointer;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav class="desktop-nav">
+        <a href="../index.html" class="logo" style="color: var(--accent-purple);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            FlashIntern
+        </a>
+    </nav>
+
+    <main class="container">
+        <div class="card auth-container">
+            <h1>Complete Your Profile</h1>
+            
+            <form id="onboardingForm">
+                <!-- Worker Fields -->
+                <div id="workerFields" style="display:block;">
+                    <div class="input-group">
+                        <label>Profile Photo</label>
+                        <input type="file" class="form-control" accept="image/*">
+                    </div>
+                    <div class="input-group">
+                        <label>Skills (Type and press Enter)</label>
+                        <div class="skills-container" id="skillsContainer">
+                            <input type="text" id="skillInput" placeholder="e.g. React, UI Design, Writing...">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Short Bio</label>
+                        <textarea class="form-control" rows="3" placeholder="I am a CS student looking for frontend tasks..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Available Hours per Week</label>
+                        <input type="number" class="form-control" placeholder="10" min="1" max="40">
+                    </div>
+                </div>
+
+                <!-- Poster Fields -->
+                <div id="posterFields" style="display:none;">
+                    <div class="input-group">
+                        <label>Profile/Company Description</label>
+                        <textarea class="form-control" rows="3" placeholder="We are a startup building..."></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Website (Optional)</label>
+                        <input type="url" class="form-control" placeholder="https://example.com">
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1.5rem; background: var(--accent-purple);">Finish Setup</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const type = urlParams.get('type') || 'worker';
+        
+        if(type === 'poster') {
+            document.getElementById('workerFields').style.display = 'none';
+            document.getElementById('posterFields').style.display = 'block';
+        }
+
+        // Skills logic
+        const skillInput = document.getElementById('skillInput');
+        const skillsContainer = document.getElementById('skillsContainer');
+        
+        skillInput.addEventListener('keydown', (e) => {
+            if(e.key === 'Enter' || e.key === ',') {
+                e.preventDefault();
+                const val = skillInput.value.trim().replace(',', '');
+                if(val) {
+                    const tag = document.createElement('div');
+                    tag.className = 'skill-tag';
+                    tag.innerHTML = `${val} <span onclick="this.parentElement.remove()">&times;</span>`;
+                    skillsContainer.insertBefore(tag, skillInput);
+                    skillInput.value = '';
+                }
+            }
+        });
+
+        document.getElementById('onboardingForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // Automatically log them in based on type for the demo
+            Auth.login('demo@flashintern.com', type);
+        });
+    </script>
+</body>
+</html>

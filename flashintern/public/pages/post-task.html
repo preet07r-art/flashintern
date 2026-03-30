@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Task | FlashIntern</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .form-grid {
+            display: grid;
+            gap: 2rem;
+        }
+        .form-section {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+            margin-bottom: 1.5rem;
+        }
+        .preview-card {
+            border: 1px solid #ddd;
+            border-radius: var(--radius-card);
+            padding: 1rem;
+            position: sticky;
+            top: 2rem;
+            background: #fafafa;
+        }
+        .stripe-notice {
+            background: #eef2ff;
+            border: 1px solid #c7d2fe;
+            padding: 1rem;
+            border-radius: var(--radius-btn);
+            font-size: 0.85rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+        
+        @media (min-width: 768px) {
+            .form-grid { grid-template-columns: 2fr 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="desktop-nav">
+        <a href="../index.html" class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            FlashIntern
+        </a>
+        <div class="links">
+            <a href="../index.html" class="btn btn-secondary">Cancel</a>
+        </div>
+    </nav>
+    
+    <div class="container mobile-only flex-nav" style="padding-top:1rem; padding-bottom:1rem; gap: 1rem;" id="mobile-top">
+        <a href="../index.html" style="color:var(--text-main);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </a>
+        <h2 style="margin:0; font-size:1.2rem;">Post a New Task</h2>
+    </div>
+
+    <main class="container" style="padding-top:2rem; padding-bottom:5rem;">
+        <h1 style="margin-bottom: 2rem;" class="desktop-only" id="desktopTitle">Post a New Task</h1>
+        
+        <form class="form-grid" id="postTaskForm" onsubmit="handlePost(event)">
+            <div class="form-content">
+                <div class="form-section">
+                    <h3>Basic Details</h3>
+                    <div class="input-group">
+                        <label>Task Title</label>
+                        <input type="text" id="tTitle" class="form-control" required placeholder="e.g. Design a logo for my bakery" oninput="updatePreview()">
+                    </div>
+                    <div class="input-group">
+                        <label>Category</label>
+                        <select id="tCat" class="form-control" required onchange="updatePreview()">
+                            <option value="">Select Category</option>
+                            <option value="tech">Tech & Development</option>
+                            <option value="design">Design & Creative</option>
+                            <option value="marketing">Marketing & Sales</option>
+                            <option value="content">Writing & Content</option>
+                            <option value="data">Data & Research</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label>Required Skills (comma separated)</label>
+                        <input type="text" class="form-control" placeholder="e.g. Photoshop, Illustrator">
+                    </div>
+                    <div class="input-group" style="margin-bottom:0;">
+                        <label>Detailed Description</label>
+                        <textarea class="form-control" rows="5" required placeholder="Describe what needs to be done, requirements, and expectations..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3>Logistics & Payment</h3>
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                        <div class="input-group">
+                            <label>Pay Amount (INR)</label>
+                            <div style="position:relative;">
+                                <span style="position:absolute; left:1rem; top:50%; transform:translateY(-50%); font-weight:bold;">₹</span>
+                                <input type="number" id="tPay" class="form-control" style="padding-left:2rem;" required min="5" placeholder="50" oninput="updatePreview()">
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Duration Required</label>
+                            <select id="tDur" class="form-control" required onchange="updatePreview()">
+                                <option value="Hours">Hours</option>
+                                <option value="1 Day">1 Day</option>
+                                <option value="2 Days">2 Days</option>
+                                <option value="1 Week">1 Week</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Location Preference</label>
+                        <div style="display:flex; gap:1rem;">
+                            <label style="font-weight:normal; display:flex; align-items:center; gap:0.5rem;"><input type="radio" name="loc" value="Remote" checked onchange="updatePreview()"> Remote</label>
+                            <label style="font-weight:normal; display:flex; align-items:center; gap:0.5rem;"><input type="radio" name="loc" value="In-Person" onchange="updatePreview()"> In-Person</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section" style="margin-bottom:0;">
+                    <h3>Submission Flow</h3>
+                    <div class="input-group">
+                        <label>Submission Instructions for Worker</label>
+                        <textarea class="form-control" rows="3" placeholder="Explain what files you expect them to upload when they finish."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-actions" style="margin-top: 2rem; display: flex; gap: 1rem;">
+                    <button type="submit" class="btn btn-primary" style="flex: 2;">Post Task & Pay ₹<span id="btnPay">0</span></button>
+                    <a href="../index.html" class="btn btn-secondary" style="flex: 1;">Cancel</a>
+                </div>
+            </div>
+            
+            <div class="form-sidebar">
+                <div class="preview-card">
+                    <h3 style="font-size:1rem; margin-bottom:1rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:1px;">Live Preview</h3>
+                    
+                    <div style="background:white; padding:1rem; border-radius:8px; box-shadow:0 2px 4px rgba(0,0,0,0.05); border:1px solid #eee;">
+                        <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:0.5rem;">
+                            <h4 id="pTitle" style="font-size:1.1rem; margin:0;">Task Title</h4>
+                            <div id="pPay" style="font-weight:bold; color:var(--accent-purple);">₹0</div>
+                        </div>
+                        <div style="color:var(--text-muted); font-size:0.8rem; margin-bottom:1rem;">TechStart Inc.</div>
+                        <div style="display:flex; gap:0.5rem; font-size:0.75rem;">
+                            <span style="background:#f5f5f5; padding:2px 6px; border-radius:4px;" id="pDur">🕒 Duration</span>
+                            <span style="background:#f5f5f5; padding:2px 6px; border-radius:4px;" id="pLoc">📍 Remote</span>
+                        </div>
+                    </div>
+
+                    <div class="stripe-notice" style="margin-top:2rem;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4F6EF7" stroke-width="2" style="flex-shrink:0;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        <div>
+                            <strong>Secure Escrow Payment</strong>
+                            <p style="margin:0; margin-top:0.25rem;">You will be charged when posting. Funds are held securely by Stripe and only released when you approve the submitted work.</p>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block" style="padding:1rem; font-size:1.1rem;">Pay & Post Task</button>
+                </div>
+            </div>
+        </form>
+    </main>
+
+    <script>
+        function updatePreview() {
+            const title = document.getElementById('tTitle').value || 'Task Title';
+            const pay = document.getElementById('tPay').value || '0';
+            const dur = document.getElementById('tDur').value || 'Duration';
+            const loc = document.querySelector('input[name="loc"]:checked').value;
+            
+            document.getElementById('pTitle').innerText = title;
+            document.getElementById('pPay').innerText = '₹' + pay;
+            document.getElementById('pDur').innerText = '🕒 ' + dur;
+            document.getElementById('pLoc').innerText = '📍 ' + loc;
+        }
+
+        function handlePost(e) {
+            e.preventDefault();
+            // Mocking Stripe Payment Intent flow for frontend focus
+            const btn = e.target.querySelector('button[type="submit"]');
+            btn.innerText = 'Processing Payment...';
+            btn.style.opacity = '0.7';
+            
+            setTimeout(() => {
+                alert('Payment captured! Task is now live on the marketplace.');
+                window.location.href = 'profile.html?tab=posts';
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
